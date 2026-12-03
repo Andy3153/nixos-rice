@@ -82,6 +82,7 @@
           opus-tools # music
           shntool    # music split-cue
           cdparanoia # music rip-cds
+          mediainfo  # music
         ];
         # }}}
 
