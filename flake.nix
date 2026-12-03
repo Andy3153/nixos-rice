@@ -15,7 +15,7 @@
     nixpkgs.url                = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs_unstable.url       = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs_unstable-small.url = "github:nixos/nixpkgs/nixos-unstable-small";
-    nixpkgs_stable.url         = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs_stable.url         = "github:nixos/nixpkgs/nixos-26.11";
     # }}}
 
     # {{{ NixOS Hardware
@@ -101,7 +101,7 @@
 
     home-manager_stable =
     {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs_stable";
     };
     # }}}
