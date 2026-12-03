@@ -12,7 +12,7 @@
   inputs =
   {
     # {{{ NixPkgs
-    nixpkgs.url                = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url                = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs_unstable.url       = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs_unstable-small.url = "github:nixos/nixpkgs/nixos-unstable-small";
     nixpkgs_stable.url         = "github:nixos/nixpkgs/nixos-26.11";
@@ -89,7 +89,7 @@
     # {{{ Home-Manager
     home-manager =
     {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
