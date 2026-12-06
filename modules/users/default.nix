@@ -8,8 +8,9 @@
 {
   imports =
   [
+    ./mainUser.nix
     ./andy3153.nix
     ./bot.nix
-    ./mainUser.nix
+    ./root.nix
   ];
 }
