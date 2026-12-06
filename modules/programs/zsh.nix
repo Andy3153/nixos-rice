@@ -5,6 +5,7 @@
 
 { config, lib, pkgs, ... }:
 
+# {{{ Variables
 let
   cfg                 = config.custom.programs.zsh;
   cfgGui              = config.custom.gui;
@@ -16,13 +17,23 @@ let
   homeDir             = HM.home.homeDirectory;
   configHome          = HM.xdg.configHome;
 in
+# }}}
 {
+  # {{{ Options
   options.custom.programs.zsh =
   {
     enable              = lib.mkEnableOption "enables Zsh";
     enableCustomConfigs = lib.mkEnableOption "enable my custom configs";
-  };
 
+    root =
+    {
+      enable              = lib.mkEnableOption "enables Zsh for root";
+      enableCustomConfigs = lib.mkEnableOption "enable my custom configs for root";
+    };
+  };
+  # }}}
+
+  # {{{ Config
   config = lib.mkIf cfg.enable
   {
     environment.variables = { ZDOTDIR = "${configHome}/zsh"; };
@@ -30,7 +41,7 @@ in
     # {{{ Packages
     custom.extraPackages = lib.lists.flatten
     [
-      (if cfg.enableCustomConfigs then with pkgs;
+      (if (cfg.enableCustomConfigs || cfg.root.enableCustomConfigs) then with pkgs;
       [
         git
         lsd
@@ -56,15 +67,33 @@ in
     # }}}
 
   # {{{ Home-Manager
-  home-manager.users.${mainUser} =
+  home-manager.users =
   {
-    # {{{ Config files
-    xdg.configFile = lib.mkIf cfg.enableCustomConfigs
+    # {{{ Main user
+    ${mainUser} =
     {
-      "zsh".source = mkOutOfStoreSymlink "${homeDir}/src/sh/andy3153-zshrc";
+      # {{{ Config files
+      xdg.configFile = lib.mkIf cfg.enableCustomConfigs
+      {
+        "zsh".source = mkOutOfStoreSymlink "${homeDir}/src/sh/andy3153-zshrc";
+      };
+      # }}}
+    };
+    # }}}
+
+    # {{{ Root
+    root =
+    {
+      # {{{ Config files
+      xdg.configFile = lib.mkIf cfg.root.enableCustomConfigs
+      {
+        "zsh".source = mkOutOfStoreSymlink "${homeDir}/src/sh/andy3153-zshrc";
+      };
+      # }}}
     };
     # }}}
   };
   # }}}
   };
+  # }}}
 }

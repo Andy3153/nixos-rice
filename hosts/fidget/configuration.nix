@@ -253,6 +253,12 @@
       {
         enable              = true;
         enableCustomConfigs = true;
+
+        root =
+        {
+          enable              = true;
+          enableCustomConfigs = true;
+        };
       };
       # }}}
     };

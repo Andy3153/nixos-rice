@@ -6,7 +6,8 @@
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.custom.users.andy3153;
+  cfg    = config.custom.users.andy3153;
+  cfgZsh = config.custom.programs.zsh;
 in
 {
   options.custom.users.andy3153.enable = lib.mkEnableOption "enables Andy3153 user";
@@ -29,7 +30,7 @@ in
         homeMode        = "750";
         initialPassword = "sdfsdf";
         isNormalUser    = true;
-        shell           = pkgs.zsh;
+        shell           = lib.mkIf cfgZsh.enable pkgs.zsh;
         uid             = 3153;
       };
     };

@@ -130,20 +130,32 @@ in
     useGlobalPkgs   = true;
     useUserPackages = true;
 
-    users.${mainUser} =
+    users =
     {
-      # {{{ Home
-      home =
+      # {{{ Main user
+      ${mainUser} =
       {
-        stateVersion  = config.system.stateVersion;
+        # {{{ Home
+        home =
+        {
+          stateVersion  = config.system.stateVersion;
 
-        username      = mainUser;
-        homeDirectory = config.users.users.${mainUser}.home;
+          username      = mainUser;
+          homeDirectory = config.users.users.${mainUser}.home;
+        };
+        # }}}
+
+        news.display = "notify";                # Show news
+        programs.home-manager.enable = true;    # let HM manage itself
       };
       # }}}
 
-      news.display = "notify";                # Show news
-      programs.home-manager.enable = true;    # let HM manage itself
+      # {{{ Root
+      root =
+      {
+        home.stateVersion  = config.system.stateVersion;
+      };
+      # }}}
     };
   };
   # }}}
