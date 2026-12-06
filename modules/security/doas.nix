@@ -31,7 +31,15 @@ in
           {
             users   = [ mainUser ];
             persist = true;
-            setEnv  = [ "WAYLAND_DISPLAY" "XDG_RUNTIME_DIR" "XAUTHORITY" "LANG" "LC_ALL" ];
+            setEnv  =
+            [
+              "LANG"
+              "LC_ALL"
+              "SSH_CONNECTION"
+              "WAYLAND_DISPLAY"
+              "XAUTHORITY"
+              "XDG_RUNTIME_DIR"
+            ];
           }
         ];
       };
