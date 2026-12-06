@@ -39,14 +39,14 @@ just-print arg:
 # }}}
 
 # {{{ Git
-# {{{ Push/pull
+# {{{ Pull/push
 [private]
 git-pull directory:
   [ -d {{ directory }} ] && GIT_TERMINAL_PROMPT=0 git -C {{ directory }} pull --rebase --autostash || true
 
 [private]
 git-push directory:
-  [ -d {{ directory }} ] && GIT_TERMINAL_PROMPT=0 git -C {{ directory }} push || true
+  [ -d {{ directory }} ] && ( exit $(git -C {{ directory }} rev-list --count @{u}..HEAD 2>/dev/null) ) || GIT_TERMINAL_PROMPT=0 git -C {{ directory }} push || true
 # }}}
 
 # {{{ List
