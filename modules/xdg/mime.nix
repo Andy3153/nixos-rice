@@ -113,6 +113,10 @@ let
     "audio/wav"    = defAppCfg.musicViewer;
     # }}}
 
+    # {{{ Terminal
+    "x-scheme-handler/terminal" = defAppCfg.terminal;
+    # }}}
+
     # {{{ Text editor
     "application/json"          = defAppCfg.textEditor;
     "application/schema+json"   = defAppCfg.textEditor;
@@ -214,6 +218,7 @@ in
 
       imgViewer   = appOpt "org.kde.gwenview";
       musicViewer = appOpt cfg.defaultApplications.vidViewer;
+      terminal    = appOpt "kitty";
       textEditor  = appOpt "neovide";
       torrent     = appOpt "org.qbittorrent.qBittorrent";
       vidViewer   = appOpt "mpv";
