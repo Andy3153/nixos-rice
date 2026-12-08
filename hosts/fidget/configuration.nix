@@ -142,6 +142,8 @@
 
       librewolf.enable = true;
 
+      lutris.extraLibraries = [ pkgs.glfw ]; # for-re3 for-revc
+
       # {{{ Neovim
       neovim =
       {

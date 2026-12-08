@@ -63,7 +63,6 @@
       launchers =
       [
         heroic # launchers games
-        lutris # launchers for-wine
       ];
       # }}}
     };

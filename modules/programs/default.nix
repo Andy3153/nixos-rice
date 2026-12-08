@@ -21,6 +21,7 @@
     ./kdeconnect.nix
     ./librewolf.nix
     ./looking-glass.nix
+    ./lutris.nix
     ./mangohud.nix
     ./mpv.nix
     ./neovim.nix

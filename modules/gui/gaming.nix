@@ -35,6 +35,7 @@ in
         programs =
         {
           gamemode.enable = true;
+          lutris.enable   = true;
 
           mangohud =
           {
