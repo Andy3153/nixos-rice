@@ -3,7 +3,7 @@
 ## Steam config
 ##
 
-{ config, options, lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.custom.programs.steam;
@@ -14,10 +14,17 @@ in
     enable                  = lib.mkEnableOption "enables Steam";
     gamescopeSession.enable = lib.mkEnableOption "enables Steam GameScope session";
 
+    extraCompatPackages = lib.mkOption
+    {
+      type        = lib.types.listOf lib.types.package;
+      default     = [ pkgs.proton-ge-bin ];
+      description = "extra packages to add as compatiblity tools";
+    };
+
     extraPackages = lib.mkOption
     {
-      type        = options.programs.steam.extraPackages.type;
-      default     = options.programs.steam.extraPackages.default;
+      type        = lib.types.listOf lib.types.package;
+      default     = [ ];
       description = "extra packages to add to the Steam FHSEnv (also used by steam-run)";
     };
   };
@@ -35,6 +42,7 @@ in
       enable                       = true;
       dedicatedServer.openFirewall = true;
       extest.enable                = true; # for-steam for-controllers
+      extraCompatPackages          = cfg.extraCompatPackages;
       extraPackages                = cfg.extraPackages;
       gamescopeSession.enable      = cfg.gamescopeSession.enable;
       protontricks.enable          = true; # for-steam for-wine
