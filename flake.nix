@@ -198,12 +198,18 @@
   # }}}
   # {{{ Variables
   let
+    # {{{ Supported architectures
     supportedSystems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
     forEachSystem = f: nixpkgs.lib.genAttrs supportedSystems (system: f
     {
       pkgs    = import nixpkgs { inherit system; };
       my-pkgs = self.outputs.packages.${system};
     });
+    # }}}
+
+    # {{{ `lib.hm` in `lib`
+    lib = nixpkgs.lib.extend (_: _: { inherit (home-manager.lib) hm; });
+    # }}}
   in
   # }}}
   {
@@ -211,7 +217,7 @@
     nixosConfigurations =
     {
       # {{{ sparkle | ASUS TUF F15 FX506HM
-      sparkle = nixpkgs.lib.nixosSystem
+      sparkle = lib.nixosSystem
       {
         specialArgs = { inherit inputs; }; # access inputs in config
         modules =
@@ -250,7 +256,7 @@
       # }}}
 
       # {{{ fidget | Lenovo ThinkPad X280
-      fidget = nixpkgs.lib.nixosSystem
+      fidget = lib.nixosSystem
       {
         specialArgs = { inherit inputs; }; # access inputs in config
         modules =
@@ -289,7 +295,6 @@
           detsys-nix.nixosModules.default
           nix-flatpak.nixosModules.nix-flatpak
           home-manager.nixosModules.home-manager
-          #nixos-vfio.nixosModules.default
           disko.nixosModules.disko
           spicetify.nixosModules.spicetify
 
@@ -299,7 +304,7 @@
       # }}}
 
       # {{{ helix | Lenovo Ideapad 320
-      helix = nixpkgs.lib.nixosSystem
+      helix = lib.nixosSystem
       {
         specialArgs = { inherit inputs; }; # access inputs in config
         modules =
