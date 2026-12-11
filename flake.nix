@@ -299,7 +299,7 @@
       # }}}
 
       # {{{ helix | Lenovo Ideapad 320
-      helix = nixpkgs_stable.lib.nixosSystem
+      helix = nixpkgs.lib.nixosSystem
       {
         specialArgs = { inherit inputs; }; # access inputs in config
         modules =
@@ -336,11 +336,11 @@
           })
           # }}}
 
-          lanzaboote_stable.nixosModules.lanzaboote
-          nix-index-database_stable.nixosModules.default
+          lanzaboote.nixosModules.lanzaboote
+          nix-index-database.nixosModules.default
           detsys-nix_unstable.nixosModules.default
-          home-manager_stable.nixosModules.home-manager
-          disko_stable.nixosModules.disko
+          home-manager.nixosModules.home-manager
+          disko.nixosModules.disko
 
           ./hosts/helix
         ];
