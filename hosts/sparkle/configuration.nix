@@ -129,6 +129,8 @@ in
       };
       # }}}
 
+      graphictablets.enable = true;
+
       # {{{ GPU drivers
       gpuDrivers = lib.mkForce
       [
