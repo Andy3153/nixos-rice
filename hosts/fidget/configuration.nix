@@ -77,7 +77,6 @@
 
     (with pkgs;
     [
-      unityhub
       linux-wifi-hotspot # Internet hotspot
       qbittorrent        # torrents
       wimlib             # .wim
@@ -113,7 +112,6 @@
       # {{{ Unfree whitelist
       unfreeWhitelist =
       [
-        "unityhub"
       ];
       # }}}
 

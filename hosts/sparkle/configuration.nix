@@ -98,7 +98,6 @@ in
 
     (with pkgs;
     [
-      unityhub
       linux-wifi-hotspot # Internet hotspot
       qbittorrent        # torrents
       wimlib             # .wim
@@ -167,7 +166,6 @@ in
         "grayjay"
         "lsfg-vk"           # for-bottles
         "osu-lazer-bin"
-        "unityhub"
         "ventoy-qt5"
         "wpsoffice"
       ];
