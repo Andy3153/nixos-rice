@@ -402,13 +402,18 @@
   specialisation =
   {
     # {{{ No firewall
-    noFirewall.configuration =
+    noFirewall =
     {
-      system.nixos.tags                     = [ "no-firewall" ];
-      environment.etc."specialisation".text = "noFirewall"; # for nh
+      enable = true;
 
-      networking.firewall.enable         = lib.mkForce false;
-      custom.services.zerotierone.enable = true;
+      configuration =
+      {
+        system.nixos.tags                     = [ "no-firewall" ];
+        environment.etc."specialisation".text = "noFirewall"; # for nh
+
+        networking.firewall.enable         = lib.mkForce false;
+        custom.services.zerotierone.enable = true;
+      };
     };
     # }}}
   };
