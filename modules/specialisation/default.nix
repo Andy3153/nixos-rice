@@ -36,6 +36,12 @@ in
           description = "NixOS configuration for this specialisation.";
         };
       };
+
+      config.configuration =
+      {
+        system.nixos.tags                     = [ name ];
+        environment.etc."specialisation".text = name; # for nh
+      };
     }));
 
     default     = { };

@@ -568,9 +568,6 @@ in
 
       configuration =
       {
-        system.nixos.tags                     = [ "no-firewall" ];
-        environment.etc."specialisation".text = "noFirewall"; # for nh
-
         networking.firewall.enable         = lib.mkForce false;
         custom.services.zerotierone.enable = true;
       };
@@ -584,26 +581,20 @@ in
 
       configuration =
       {
-        system.nixos.tags                     = [ "gpu-passthrough" ];
-        environment.etc."specialisation".text = "gpuPassthrough"; # for nh
-
-        custom =
+        custom.hardware =
         {
-          hardware =
+          gpuPassthrough =
           {
-            gpuPassthrough =
-            {
-              enable = true;
-              cpu    = "intel";
-              gpu    = "nvidia";
-              gpuIDs = [ "10de:2520" "10de:228e" ]; # 3060 mobile
-            };
+            enable = true;
+            cpu    = "intel";
+            gpu    = "nvidia";
+            gpuIDs = [ "10de:2520" "10de:228e" ]; # 3060 mobile
+          };
 
-            nvidia =
-            {
-              enable       = lib.mkForce false;
-              prime.enable = lib.mkForce false;
-            };
+          nvidia =
+          {
+            enable       = lib.mkForce false;
+            prime.enable = lib.mkForce false;
           };
         };
       };
