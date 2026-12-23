@@ -198,16 +198,5 @@
       ferdium # Social
     ];
     # }}}
-
-    # {{{ Wine
-    wine =
-    let
-      bottles = pkgs.bottles.override { removeWarningPopup = true; };
-    in
-    [
-      wineWow64Packages.staging # wine
-      bottles                   # launchers for-wine
-    ];
-    # }}}
   };
 }

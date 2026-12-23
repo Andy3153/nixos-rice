@@ -8,6 +8,7 @@
 {
   imports =
   [
+    ./wine
     ./android-tools.nix
     ./appimage.nix
     ./btop.nix

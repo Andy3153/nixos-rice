@@ -92,12 +92,12 @@ in
 
       programming
       social
-      wine
     ])
     # }}}
 
     (with pkgs;
     [
+      bottles            # launchers for-wine
       linux-wifi-hotspot # Internet hotspot
       qbittorrent        # torrents
       wimlib             # .wim

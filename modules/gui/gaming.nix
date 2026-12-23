@@ -44,6 +44,19 @@ in
           };
 
           steam.enable = true;
+
+          # {{{ Wine/Proton
+          wine =
+          {
+            proton.extras.enable = true;
+
+            wine =
+            {
+              enable        = true;
+              extras.enable = true;
+            };
+          };
+          # }}}
         };
         # }}}
       };
