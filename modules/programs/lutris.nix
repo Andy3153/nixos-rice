@@ -9,6 +9,7 @@
 let
   cfg       = config.custom.programs.lutris;
   cfgNvidia = config.custom.hardware.nvidia;
+  cfgWine   = config.custom.programs.wine;
   mainUser  = config.custom.users.mainUser;
 
   defaultApps         = config.custom.xdg.mime.defaultApplications;
@@ -96,14 +97,14 @@ in
     protonPackages = lib.mkOption
     {
       type        = lib.types.listOf lib.types.package;
-      default     = [ pkgs.proton-ge-bin ];
+      default     = [ cfgWine.proton.package ];
       description = "Proton packages to be added for Lutris to use";
     };
 
     winePackages = lib.mkOption
     {
       type        = lib.types.listOf lib.types.package;
-      default     = [ pkgs.wineWow64Packages.staging ];
+      default     = [ cfgWine.wine.package ];
       description = "Wine packages to be added for Lutris to use";
     };
   };

@@ -6,7 +6,8 @@
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.custom.programs.steam;
+  cfg     = config.custom.programs.steam;
+  cfgWine = config.custom.programs.wine;
 in
 {
   options.custom.programs.steam =
@@ -17,7 +18,7 @@ in
     extraCompatPackages = lib.mkOption
     {
       type        = lib.types.listOf lib.types.package;
-      default     = [ pkgs.proton-ge-bin ];
+      default     = [ cfgWine.proton.package ];
       description = "extra packages to add as compatiblity tools";
     };
 
@@ -33,7 +34,6 @@ in
   {
     custom.extraPackages = with pkgs;
     [
-      protonup-qt     # for-steam for-wine
       depotdownloader # for-steam
     ];
 
