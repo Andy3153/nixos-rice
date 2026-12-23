@@ -14,21 +14,7 @@ let
   mainUserHome = mainUserCfg.home;
 
   # {{{ Package
-  llama-cppPkg = (pkgs.llama-cpp.override
-  {
-    blasSupport   = cfg.acceleration.blas;
-    cudaSupport   = cfg.acceleration.cuda;
-    rocmSupport   = false;
-    vulkanSupport = cfg.acceleration.vulkan;
-  }).overrideAttrs (oldAttrs:
-  {
-    cmakeFlags = (oldAttrs.cmakeFlags or []) ++ [ "-DGGML_NATIVE=ON" ];
-    preConfigure =
-    ''
-      export NIX_ENFORCE_NO_NATIVE=0
-      ${oldAttrs.preConfigure or ""}
-    '';
-  });
+  llama-cppPkg = if cfg.acceleration.cuda then pkgs.llama-cpp-cuda else pkgs.llama-cpp;
   # }}}
 in
 # }}}
@@ -212,6 +198,14 @@ in
         webui-mcp-proxy    = ui-mcp-proxy;
       };
       # }}}
+    };
+    # }}}
+
+    # {{{ Nix substituters
+    nix.settings = lib.mkIf cfg.acceleration.cuda
+    {
+      substituters        = [ "https://cache.nixos-cuda.org" ];
+      trusted-public-keys = [ "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=" ];
     };
     # }}}
 
