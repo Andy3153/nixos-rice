@@ -12,7 +12,7 @@ in
   options.custom.boot.kernel = lib.mkOption
   {
     type        = options.boot.kernelPackages.type;
-    default     = pkgs.linuxPackages;
+    default     = options.boot.kernelPackages.default;
     example     = pkgs.linuxKernel.packages.linux_zen;
     description = "package of the kernel to use";
   };

@@ -7,6 +7,13 @@
 
 { config, lib, pkgs, pkgGroups, ... }:
 
+# {{{ Variables
+let
+  mainUser = config.custom.users.mainUser;
+  HM       = config.home-manager.users.${mainUser};
+  homeDir  = HM.home.homeDirectory;
+in
+# }}}
 {
   custom =
   {
@@ -94,7 +101,7 @@
       # {{{ Bluetooth
       bluetooth =
       {
-        enable = true;
+        enable      = true;
         powerOnBoot = false;
       };
       # }}}
@@ -166,13 +173,6 @@
 
         # {{{ Settings
         settings =
-        # {{{ Variables
-        let
-          mainUser = config.custom.users.mainUser;
-          HM       = config.home-manager.users.${mainUser};
-          homeDir  = HM.home.homeDirectory;
-        in
-        # }}}
         {
           # {{{ `helix`
           "helix" =
@@ -420,8 +420,7 @@
       };
       # }}}
 
-      #libvirtd.enable  = true;
-      podman.enable    = true;
+      podman.enable = true;
     };
     # }}}
 

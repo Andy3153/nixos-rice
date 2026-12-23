@@ -60,62 +60,56 @@ in
     };
     # }}}
 
-  # {{{ Extra packages
-  extraPackages = lib.lists.flatten
-  [
-    # {{{ Package groups
-    (with pkgGroups;
+    # {{{ Extra packages
+    extraPackages = lib.lists.flatten
     [
-      _3d
-      browsers
-      fs
+      # {{{ Package groups
+      (with pkgGroups;
+      [
+        _3d
+        browsers
+        fs
 
-      gaming.emulators
-      gaming.games
-      gaming.launchers
+        gaming.emulators
+        gaming.games
+        gaming.launchers
 
-      media.audio.convert
-      media.audio.edit
-      media.audio.play
-      media.audio.tools
+        media.audio.convert
+        media.audio.edit
+        media.audio.play
+        media.audio.tools
 
-      media.image.convert
-      media.image.edit
-      media.image.editExtras
+        media.image.convert
+        media.image.edit
+        media.image.editExtras
 
-      media.convert
-      media.download
+        media.convert
+        media.download
 
-      office.wysiwyg
-      office.latex
-      office.pdf
+        office.wysiwyg
+        office.latex
+        office.pdf
 
-      programming
-      social
-    ])
+        programming
+        social
+      ])
+      # }}}
+
+      (with pkgs;
+      [
+        bottles            # launchers for-wine
+        linux-wifi-hotspot # Internet hotspot
+        qbittorrent        # torrents
+        wimlib             # .wim
+        ventoy-full-qt     # flash-usbs
+        woeusb             # flash-usbs windows
+        d-spy              # D-Bus
+        openbox            # for-xwayland-rootless-script
+        jq                 # Other-CLI json
+        hjson              # Other-CLI json
+      ])
+    ];
     # }}}
-
-    (with pkgs;
-    [
-      bottles            # launchers for-wine
-      linux-wifi-hotspot # Internet hotspot
-      qbittorrent        # torrents
-      wimlib             # .wim
-      ventoy-full-qt     # flash-usbs
-      woeusb             # flash-usbs windows
-      d-spy              # D-Bus
-      openbox            # for-xwayland-rootless-script
-      jq                 # Other-CLI json
-      hjson              # Other-CLI json
-    ])
-  ];
-  # }}}
-
-  # {{{ Extra Flatpak packages
-  extraFlatpakPackages =
-  [
-  ];
-  # }}}
 
     # {{{ Hardware
     hardware =
@@ -123,7 +117,7 @@ in
       # {{{ Bluetooth
       bluetooth =
       {
-        enable = true;
+        enable      = true;
         powerOnBoot = false;
       };
       # }}}
@@ -175,12 +169,8 @@ in
       # {{{ Unfree whitelist
       unfreeWhitelist =
       [
-        "SpaceCadetPinball"
-        "grayjay"
-        "lsfg-vk"           # for-bottles
         "osu-lazer-bin"
         "ventoy-qt5"
-        "wpsoffice"
       ];
       # }}}
 
@@ -395,47 +385,6 @@ in
             top-p   = "0.95";
             top-k   = "20";
             min-p   = "0.00";
-            jinja   = "on";
-          };
-          # }}}
-
-          # {{{ Smaller model
-          "Qwen3.5 (4B)" =
-          {
-            hf-repo = "unsloth/Qwen3.5-4B-GGUF";
-            hf-file = "Qwen3.5-4B-UD-Q4_K_XL.gguf";
-            alias   = "Qwen3.5-4B";
-            temp    = "0.6";
-            top-p   = "0.95";
-            top-k   = "20";
-            min-p   = "0.00";
-            jinja   = "on";
-          };
-          # }}}
-
-          # {{{ Abliterated model
-          "Qwen3.5 Abliterated (9B)" =
-          {
-            hf-repo = "lukey03/Qwen3.5-9B-abliterated-GGUF";
-            hf-file = "Qwen3.5-9B-abliterated-Q4_K_M.gguf";
-            alias   = "Qwen3.5-9B-abliterated";
-            temp    = "0.6";
-            top-p   = "0.95";
-            top-k   = "20";
-            min-p   = "0.00";
-            jinja   = "on";
-          };
-          # }}}
-
-          # {{{ Coding model
-          "Qwen2.5 Coder (7B)" =
-          {
-            hf-repo = "unsloth/Qwen2.5-Coder-7B-Instruct-GGUF";
-            hf-file = "Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf";
-            alias   = "Qwen2.5-Coder-7B";
-            temp    = "0.2";
-            top-p   = "0.95";
-            top-k   = "40";
             jinja   = "on";
           };
           # }}}
