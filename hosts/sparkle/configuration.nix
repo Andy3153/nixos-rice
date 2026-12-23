@@ -561,34 +561,8 @@ in
   # {{{ Specialisations
   specialisation =
   {
-    # {{{ GPU passthrough to VM
-    gpuPassthrough =
-    {
-      enable = true;
-
-      configuration =
-      {
-        custom.hardware =
-        {
-          gpuPassthrough =
-          {
-            enable = true;
-            cpu    = "intel";
-            gpu    = "nvidia";
-            gpuIDs = [ "10de:2520" "10de:228e" ]; # 3060 mobile
-          };
-
-          nvidia =
-          {
-            enable       = lib.mkForce false;
-            prime.enable = lib.mkForce false;
-          };
-        };
-      };
-    };
-    # }}}
-
-    noFirewall.enable = true;
+    gpuPassthrough.enable = true;
+    noFirewall.enable     = true;
   };
   # }}}
 
