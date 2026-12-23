@@ -571,14 +571,6 @@ in
     };
     # }}}
 
-  # {{{ Specialisations
-  specialisation =
-  {
-    gpuPassthrough.enable = true;
-    noFirewall.enable     = true;
-  };
-  # }}}
-
     # {{{ Systemd
     systemd.services =
     {

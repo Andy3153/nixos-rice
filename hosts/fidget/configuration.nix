@@ -405,10 +405,6 @@
     };
     # }}}
 
-  # {{{ Specialisation
-  specialisation.noFirewall.enable = true;
-  # }}}
-
     # {{{ Users
     users.mainUser = "andy3153";
     # }}}
