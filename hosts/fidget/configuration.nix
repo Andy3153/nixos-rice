@@ -99,7 +99,14 @@
       };
       # }}}
 
-      info.mainBatteryId = "BAT0";
+      # {{{ Info
+      info =
+      {
+        cpu.manufacturer = "intel";
+        mainBatteryId    = "BAT0";
+      };
+      # }}}
+
       thunderbolt.enable = true;
     };
     # }}}

@@ -140,7 +140,20 @@ in
       ];
       # }}}
 
-      info.mainBatteryId = "BAT1";
+      # {{{ Info
+      info =
+      {
+        cpu.manufacturer = "intel";
+
+        dgpu =
+        {
+          manufacturer = "nvidia";
+          pciBusIds    = [ "10de:2520" "10de:228e" ];
+        };
+
+        mainBatteryId = "BAT1";
+      };
+      # }}}
 
       # {{{ NVIDIA
       nvidia =

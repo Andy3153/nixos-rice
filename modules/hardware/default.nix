@@ -9,7 +9,6 @@
   imports =
   [
     ./controllers
-    ./laptop
     ./nvidia
     ./bluetooth.nix
     ./fingerprint.nix

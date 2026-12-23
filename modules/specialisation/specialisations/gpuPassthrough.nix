@@ -6,7 +6,7 @@
 { config, lib, ... }:
 
 let
-  cfgNvidia = config.custom.hardware.nvidia;
+  hwInfo = config.custom.hardware.info;
 in
 {
   config.custom.specialisation.gpuPassthrough.configuration =
@@ -18,9 +18,9 @@ in
         gpuPassthrough =
         {
           enable = true;
-          cpu    = "intel";
-          gpu    = "nvidia";
-          gpuIDs = [ "10de:2520" "10de:228e" ]; # 3060 mobile
+          cpu    = hwInfo.cpu.manufacturer;
+          gpu    = hwInfo.dgpu.manufacturer;
+          gpuIDs = hwInfo.dgpu.pciBusIds;
         };
 
         nvidia =
