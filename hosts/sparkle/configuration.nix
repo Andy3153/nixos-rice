@@ -561,19 +561,6 @@ in
   # {{{ Specialisations
   specialisation =
   {
-    # {{{ No firewall
-    noFirewall =
-    {
-      enable = true;
-
-      configuration =
-      {
-        networking.firewall.enable         = lib.mkForce false;
-        custom.services.zerotierone.enable = true;
-      };
-    };
-    # }}}
-
     # {{{ GPU passthrough to VM
     gpuPassthrough =
     {
@@ -600,6 +587,8 @@ in
       };
     };
     # }}}
+
+    noFirewall.enable = true;
   };
   # }}}
 

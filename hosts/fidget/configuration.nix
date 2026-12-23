@@ -398,22 +398,8 @@
     };
     # }}}
 
-  # {{{ Specialisations
-  specialisation =
-  {
-    # {{{ No firewall
-    noFirewall =
-    {
-      enable = true;
-
-      configuration =
-      {
-        networking.firewall.enable         = lib.mkForce false;
-        custom.services.zerotierone.enable = true;
-      };
-    };
-    # }}}
-  };
+  # {{{ Specialisation
+  specialisation.noFirewall.enable = true;
   # }}}
 
     # {{{ Users

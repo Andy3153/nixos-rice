@@ -5,6 +5,7 @@
 
 { config, lib, ... }:
 
+# {{{ Variables
 let
   cfg = config.custom.specialisation;
 
@@ -12,11 +13,16 @@ let
   removeEnableAttr       = name: specialisation: removeAttrs specialisation [ "enable" ];
   specialisationCfg      = lib.mapAttrs removeEnableAttr enabledSpecialisations;
 in
+# }}}
 {
+  imports = [ ./specialisations ];
+
+  # {{{ Options
   options.custom.specialisation = lib.mkOption
   {
     type = lib.types.attrsOf (lib.types.submodule ({ name, ... }:
     {
+      # {{{ Mirrored nixos specialisation module options
       options =
       {
         enable = lib.mkEnableOption "enables the `${name}` specialisation";
@@ -36,17 +42,21 @@ in
           description = "NixOS configuration for this specialisation.";
         };
       };
+      # }}}
 
+      # {{{ Universal specialisation configuration
       config.configuration =
       {
         system.nixos.tags                     = [ name ];
         environment.etc."specialisation".text = name; # for nh
       };
+      # }}}
     }));
 
     default     = { };
     description = "additional configurations to have available in parallel.";
   };
+  # }}}
 
   config.specialisation = specialisationCfg;
 }
