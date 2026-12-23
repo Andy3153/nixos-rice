@@ -7,7 +7,8 @@
 
 let
   cfg           = config.custom.gui.dm.ly;
-  batteryId     = config.custom.hardware.laptop.batteryId;
+  batteryId     = config.custom.hardware.info.mainBatteryId;
+
   dmSession     = config.custom.gui.dm.defaultSession;
   autologinUser = config.custom.gui.dm.autologin.user;
 in

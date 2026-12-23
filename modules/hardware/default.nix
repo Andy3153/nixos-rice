@@ -18,6 +18,7 @@
     ./graphics.nix
     ./graphictablets.nix
     ./i2c.nix
+    ./info.nix
     ./openrgb.nix
     ./piper.nix
     ./sleep.nix

@@ -99,7 +99,7 @@
       };
       # }}}
 
-      laptop.batteryId   = "BAT0";
+      info.mainBatteryId = "BAT0";
       thunderbolt.enable = true;
     };
     # }}}

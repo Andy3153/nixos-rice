@@ -140,7 +140,7 @@ in
       ];
       # }}}
 
-      laptop.batteryId = "BAT1";
+      info.mainBatteryId = "BAT1";
 
       # {{{ NVIDIA
       nvidia =

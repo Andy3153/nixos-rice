@@ -28,7 +28,7 @@
     # {{{ Hardware
     hardware =
     {
-      laptop.batteryId = "BAT0";
+      info.mainBatteryId = "BAT0";
 
       # {{{ System keys
       systemKeys =
